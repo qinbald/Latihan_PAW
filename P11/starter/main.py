@@ -32,9 +32,13 @@ def daftar_matkul(sks: int | None = None, batas: int = 10):
 @app.get("/matkul/{kode}")
 def detail__matkul(kode: str):
     for m in DATA:
-        if m["kode" == kode]:
+        if m["kode"] == kode:
             return m
     raise HTTPException(status_code=404, detail=f"Mata Kuliah {kode} tidak ditemukan")
+
+@app.get("/halo/{nama}")
+def halo(nama: str):
+    return {"pesan": f"halo, {nama}"}
 
 app.add_middleware(
     CORSMiddleware,
