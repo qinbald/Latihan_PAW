@@ -1,2 +1,7 @@
 env/
-_pychace_/
+__pycache__/
+*.pyc
+.env
+node_modules/
+.next/
+AGENTS.md
