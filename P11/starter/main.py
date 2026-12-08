@@ -23,7 +23,7 @@ class MatkulIn(BaseModel):
     nama: str = Field(min_length=3)
     sks: int = Field(ge=1, le=6)
 
-class MatkulOut(BaseModel):
+class MatkulOut(MatkulIn):
     id: int
 
 @app.get("/")
@@ -44,14 +44,14 @@ def detail__matkul(kode: str):
             return m
     raise HTTPException(status_code=404, detail=f"Mata Kuliah {kode} tidak ditemukan")
 
-# @app.post("/matkul", status_code=201, response_model=MatkulOut)
-# def tambah_matkul(item: MatkulIn):
-#     for m in DATA:
-#         if m["kode"] == item.kode:
-#             raise HTTPException(status_code=409, detail=f"Kode {item.kode} sudah ada")
-#     baru = item.model_dump()
-#     DATA.append(baru)
-#     return baru
+@app.post("/matkul", response_model=MatkulOut, status_code=201)
+def tambah(m: MatkulIn):
+    for item in DATA:
+        if item["kode"] == m.kode:
+            raise HTTPException(status_code=409, detail=f"Kode {m.kode} sudah ada")
+    baru = {"id": len(DATA) + 1, **m.model_dump()}
+    DATA.append(baru)
+    return baru
 
 @app.get("/halo/{nama}")
 def halo(nama: str):
