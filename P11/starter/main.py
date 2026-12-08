@@ -53,6 +53,14 @@ def tambah(m: MatkulIn):
     DATA.append(baru)
     return baru
 
+@app.put("/matkul/{kode}")
+def ubah_matkul(kode: str, m: MatkulIn):
+    for i, item in enumerate(DATA):
+        if item["kode"] == kode:
+            DATA[i] = {**item, **m.model_dump()}
+            return DATA[i]
+    raise HTTPException(status_code=404, detail=f"Mata Kuliah {kode} tidak ditemukan")
+
 @app.get("/halo/{nama}")
 def halo(nama: str):
     return {"pesan": f"halo, {nama}"}
