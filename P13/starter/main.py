@@ -43,6 +43,7 @@ async def tanya_llm(sistem: str, isi: str) -> str:
             headers={"Authorization": f"Bearer {KUNCI}"},
             json={
                 "model": MODEL,
+                "response_format": {"type": "json_object"},
                 "messages": [
                     {"role": "system", "content": sistem},
                     {"role": "user", "content": isi},
